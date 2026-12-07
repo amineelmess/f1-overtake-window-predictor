@@ -1,6 +1,5 @@
-"""JanusForge Milestone 2: three-season race labeling."""
-import pandas as pd
 
+import pandas as pd
 
 
 def load_race_table(race_path, name, timestamp):
@@ -74,7 +73,7 @@ def build_race_labels(session_key, name, data_dir, year):
         & (joined['time'] + pd.Timedelta(seconds=60) <= end)
     ].copy()
 
-    # Exclude windows around pit stops (either driver).
+    # we exclude windows around pit stops (either driver).
     pit_ok = pd.Series(True, index=joined.index)
     for pit in pits.itertuples(index=False):
         involved = (joined['driver_number'] == pit.driver_number) | (joined['driver_ahead'] == pit.driver_number)
@@ -83,7 +82,7 @@ def build_race_labels(session_key, name, data_dir, year):
     pairs = joined.loc[pit_ok, ['time', 'driver_number', 'driver_ahead', 'position', 'gap_seconds']].copy().reset_index(drop=True)
     pairs['observation_id'] = pairs.index
 
-    # Search for direct overtakes in the NEXT 60 seconds.
+    # we search for direct overtakes in the NEXT 60 seconds.
     events = overtakes.rename(columns={'date': 'overtake_time', 'overtaking_driver_number': 'driver_number', 'overtaken_driver_number': 'driver_ahead'})[
         ['overtake_time', 'driver_number', 'driver_ahead']].drop_duplicates()
     matched = pairs.merge(events, on=['driver_number', 'driver_ahead'], how='inner')
@@ -126,7 +125,7 @@ def build_race_labels(session_key, name, data_dir, year):
     pairs.loc[pairs['observation_id'].isin(positives), 'label'] = 1
     pairs.loc[pairs['observation_id'].isin(unclear), 'label'] = pd.NA
 
-    # If either driver participates in a different overtake, don't label as negative.
+    # we don't label as negative if either driver participates in a different overtake.
     neg = pairs[pairs['label'].eq(0)]
     watched = pd.concat([
         neg[['observation_id', 'time', 'driver_number']].rename(columns={'driver_number': 'watched_driver'}),
@@ -140,7 +139,7 @@ def build_race_labels(session_key, name, data_dir, year):
     conflict = conflict[(conflict['event_time'] > conflict['time']) & (conflict['event_time'] <= conflict['time'] + pd.Timedelta(seconds=60))]
     pairs.loc[pairs['observation_id'].isin(conflict['observation_id']) & pairs['label'].eq(0).fillna(False), 'label'] = pd.NA
 
-    # Exclude periods around documented yellow/double-yellow flags and official finish.
+    # we exclude periods around documented yellow/double-yellow flags and official finish.
     yellow_mask = pd.Series(False, index=pairs.index)
     for ev in flags[flags['flag'].isin(['YELLOW','DOUBLE YELLOW'])].itertuples(index=False):
         sector_match = flags['sector'].eq(ev.sector) if pd.notna(ev.sector) else flags['sector'].isna()
@@ -151,7 +150,7 @@ def build_race_labels(session_key, name, data_dir, year):
         yellow_mask |= ((pairs['time'] - pd.Timedelta(seconds=30) <= clear_time) & (pairs['time'] + pd.Timedelta(seconds=60) >= ev.date))
     pairs = pairs.loc[~yellow_mask & (pairs['time'] + pd.Timedelta(seconds=60) <= finish)].copy()
 
-    # Require lap coverage for both cars. A one-lap-number difference at the line is valid.
+    # we require lap coverage for both cars. a one-lap-number difference at the line is valid.
     lap_lookup = laps[['date_start','driver_number','lap_number','lap_duration']].copy()
     lap_lookup['lap_end'] = lap_lookup['date_start'] + pd.to_timedelta(lap_lookup['lap_duration'], unit='s')
     def add_lap(data, driver_col, prefix):
