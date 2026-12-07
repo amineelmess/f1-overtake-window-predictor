@@ -1,4 +1,3 @@
-"""Build the three-season common-feature dataset; no network or telemetry required."""
 from pathlib import Path
 import argparse, json, hashlib
 import numpy as np
@@ -11,7 +10,6 @@ def read_utc(path, date_column='date'):
     return data.dropna(subset=[date_column])
 
 def remove_neutralizations(dataset: pd.DataFrame, data_dir) -> pd.DataFrame:
-    """Conservatively remove any [t-30, t+60] overlap with SC/VSC/red flags."""
     dataset = dataset.copy()
     dataset["time"] = pd.to_datetime(dataset["time"], format="mixed", utc=True)
     output, report = [], []
@@ -90,7 +88,6 @@ def history_by_driver(table, date_column, columns):
 
 
 def lookup(histories, driver, targets, ncols, max_age=None):
-    """Backward historical lookup, with optional freshness limit."""
     out = np.full((len(targets),ncols),np.nan)
     if int(driver) not in histories:
         return out
