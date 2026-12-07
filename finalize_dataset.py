@@ -1,12 +1,3 @@
-"""JanusForge: reproduce Steps 19-23, without training any model.
-
-Run from the repository root:
-    python finalize_dataset.py
-
-Requires the raw data under data/2024/races/, preprocess_all_races.py,
-NumPy and pandas. Creates labeled CSV, quality-audited telemetry features,
-feature_columns.json, and train/val/test CSVs under data/processed/.
-"""
 from __future__ import annotations
 
 import json
@@ -140,8 +131,7 @@ def attach_telemetry(labels: pd.DataFrame) -> pd.DataFrame:
             drs = pd.to_numeric(car["drs"], errors="coerce")
             brake = car["brake"].replace({"True": 1, "False": 0})
             brake = pd.to_numeric(brake, errors="coerce")
-            # F1 telemetry brake is 0 or 100. Correct to a 0..1 fraction.
-            # Boolean 0/1 data would already be normalized.
+            # we correct f1 telemetry brake is 0 or 100 to a 0..1 fraction. boolean 0/1 data would already be normalized.
             if brake.max() > 1:
                 brake = brake / 100
             cache[int(driver)] = (
@@ -235,7 +225,6 @@ if __name__ == "__main__":
     if not preprocess.exists():
         raise FileNotFoundError(f"Missing {preprocess}")
     print("1/4 — Rebuilding provisional race labels")
-    # Existing script expects DATA_DIR and display() from the earlier notebook.
     runpy.run_path(str(preprocess), init_globals={
         "DATA_DIR": DATA_DIR,
         "display": lambda frame: print(frame.to_string(index=False)),
