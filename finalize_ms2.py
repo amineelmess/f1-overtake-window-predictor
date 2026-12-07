@@ -68,7 +68,6 @@ def remove_neutralizations(dataset: pd.DataFrame, data_dir) -> pd.DataFrame:
     clean = pd.concat(output, ignore_index=True)
     return clean
 
-# Feature allowlists: identifiers and future event information are never model inputs.
 BASE = ['gap_seconds','position']
 TREND = ['gap_change_10s','gap_change_20s','follower_lap','lap_difference',
          'follower_prev_lap_s','ahead_prev_lap_s','relative_prev_lap_s',
@@ -114,7 +113,7 @@ def add_features(rows, folder):
     gaps['gap'] = pd.to_numeric(gaps['interval'],errors='coerce')
     gap_history=history_by_driver(gaps,'date',['gap'])
     pos_history=history_by_driver(read_utc(folder/'position.csv'),'date',['position'])
-    # Historical gap changes require the same pair to be adjacent at the earlier time.
+    # Historical gap changes require the same pair to be adjacent at the earlier time
     for lag in (10,20):
         col = f'gap_change_{lag}s'
         d[col] = np.nan
@@ -125,7 +124,7 @@ def add_features(rows, folder):
             ap = lookup(pos_history,a,t,1)[:,0]
             ok = (fp == ap+1) & np.isfinite(old) & (old>0)
             d.loc[idx,col] = np.where(ok,d.loc[idx,'gap_seconds'].to_numpy()-old,np.nan)
-    # Only use lap duration and speed-trap data after lap completion.
+    # we only use lap duration and speed-trap data after lap completion.
     laps = read_utc(folder/'laps.csv','date_start')
     laps['lap_duration'] = pd.to_numeric(laps['lap_duration'],errors='coerce')
     laps['st_speed'] = pd.to_numeric(laps['st_speed'],errors='coerce')
@@ -140,8 +139,7 @@ def add_features(rows, folder):
             p = lookup(lap_history,driver,d.loc[idx,'time'],2,300)
             d.loc[idx,f'{role}_prev_lap_s'] = p[:,0]
             d.loc[idx,f'{role}_prev_st_speed'] = p[:,1]
-            # Assumes compound and starting age known at the beginning of each stint.
-            # Do not use stint end or duration.
+            # we assume compound and starting age known at the beginning of each stint, we do not use stint end or duration.
             st=stints.loc[stints.driver_number.eq(driver),['lap_start','tyre_age_at_start','compound']].dropna(subset=['lap_start']).sort_values('lap_start')
             if not st.empty:
                 current=d.loc[idx,f'{role}_lap'].astype(int).to_numpy()
