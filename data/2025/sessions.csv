@@ -1,0 +1,25 @@
+circuit_key,circuit_short_name,country_code,country_key,country_name,date_end,date_start,gmt_offset,is_cancelled,location,meeting_key,session_key,session_name,session_type,year
+10,Melbourne,AUS,5,Australia,2025-03-16 06:00:00+00:00,2025-03-16 04:00:00+00:00,11:00:00,False,Melbourne,1254,9693,Race,Race,2025
+49,Shanghai,CHN,53,China,2025-03-23 09:00:00+00:00,2025-03-23 07:00:00+00:00,08:00:00,False,Shanghai,1255,9998,Race,Race,2025
+46,Suzuka,JPN,4,Japan,2025-04-06 07:00:00+00:00,2025-04-06 05:00:00+00:00,09:00:00,False,Suzuka,1256,10006,Race,Race,2025
+63,Sakhir,BRN,36,Bahrain,2025-04-13 17:00:00+00:00,2025-04-13 15:00:00+00:00,03:00:00,False,Sakhir,1257,10014,Race,Race,2025
+149,Jeddah,KSA,153,Saudi Arabia,2025-04-20 19:00:00+00:00,2025-04-20 17:00:00+00:00,03:00:00,False,Jeddah,1258,10022,Race,Race,2025
+151,Miami,USA,19,United States,2025-05-04 22:00:00+00:00,2025-05-04 20:00:00+00:00,-04:00:00,False,Miami Gardens,1259,10033,Race,Race,2025
+6,Imola,ITA,13,Italy,2025-05-18 15:00:00+00:00,2025-05-18 13:00:00+00:00,02:00:00,False,Imola,1260,9987,Race,Race,2025
+22,Monte Carlo,MON,114,Monaco,2025-05-25 15:00:00+00:00,2025-05-25 13:00:00+00:00,02:00:00,False,Monaco,1261,9979,Race,Race,2025
+15,Catalunya,ESP,1,Spain,2025-06-01 15:00:00+00:00,2025-06-01 13:00:00+00:00,02:00:00,False,Barcelona,1262,9971,Race,Race,2025
+23,Montreal,CAN,46,Canada,2025-06-15 20:00:00+00:00,2025-06-15 18:00:00+00:00,-04:00:00,False,Montréal,1263,9963,Race,Race,2025
+19,Spielberg,AUT,17,Austria,2025-06-29 15:00:00+00:00,2025-06-29 13:00:00+00:00,02:00:00,False,Spielberg,1264,9955,Race,Race,2025
+2,Silverstone,GBR,2,United Kingdom,2025-07-06 16:00:00+00:00,2025-07-06 14:00:00+00:00,01:00:00,False,Silverstone,1277,9947,Race,Race,2025
+7,Spa-Francorchamps,BEL,16,Belgium,2025-07-27 15:00:00+00:00,2025-07-27 13:00:00+00:00,02:00:00,False,Spa-Francorchamps,1265,9939,Race,Race,2025
+4,Hungaroring,HUN,14,Hungary,2025-08-03 15:00:00+00:00,2025-08-03 13:00:00+00:00,02:00:00,False,Budapest,1266,9928,Race,Race,2025
+55,Zandvoort,NED,133,Netherlands,2025-08-31 15:00:00+00:00,2025-08-31 13:00:00+00:00,02:00:00,False,Zandvoort,1267,9920,Race,Race,2025
+39,Monza,ITA,13,Italy,2025-09-07 15:00:00+00:00,2025-09-07 13:00:00+00:00,02:00:00,False,Monza,1268,9912,Race,Race,2025
+144,Baku,AZE,30,Azerbaijan,2025-09-21 13:00:00+00:00,2025-09-21 11:00:00+00:00,04:00:00,False,Baku,1269,9904,Race,Race,2025
+61,Singapore,SGP,157,Singapore,2025-10-05 14:00:00+00:00,2025-10-05 12:00:00+00:00,08:00:00,False,Marina Bay,1270,9896,Race,Race,2025
+9,Austin,USA,19,United States,2025-10-19 21:00:00+00:00,2025-10-19 19:00:00+00:00,-05:00:00,False,Austin,1271,9888,Race,Race,2025
+65,Mexico City,MEX,8,Mexico,2025-10-26 22:00:00+00:00,2025-10-26 20:00:00+00:00,-06:00:00,False,Mexico City,1272,9877,Race,Race,2025
+14,Interlagos,BRA,10,Brazil,2025-11-09 19:00:00+00:00,2025-11-09 17:00:00+00:00,-03:00:00,False,São Paulo,1273,9869,Race,Race,2025
+152,Las Vegas,USA,19,United States,2025-11-23 06:00:00+00:00,2025-11-23 04:00:00+00:00,-08:00:00,False,Las Vegas,1274,9858,Race,Race,2025
+150,Lusail,QAT,149,Qatar,2025-11-30 18:00:00+00:00,2025-11-30 16:00:00+00:00,03:00:00,False,Lusail,1275,9850,Race,Race,2025
+70,Yas Marina Circuit,UAE,21,United Arab Emirates,2025-12-07 15:00:00+00:00,2025-12-07 13:00:00+00:00,04:00:00,False,Yas Island,1276,9839,Race,Race,2025
