@@ -1,36 +1,119 @@
 # F1 Overtake Window Predictor
-**Team JanusForge** — Owen, Amine, Joshua, Ayobami
 
-Deep learning project predicting whether a Formula 1 driver overtakes the car directly ahead in the next 60 seconds.
+**Team JanusForge — Owen, Amine, Joshua, Ayobami**
+
+Deep Learning — AIT Budapest
+
+A deep learning project that predicts whether a Formula 1 driver will overtake the car directly ahead within the next 60 seconds using historical race information and car telemetry.
 
 ## Milestone 1
-- Five 2024 races; 17,719 labeled windows; 16 telemetry features.
-- PyTorch FNN: 94.65% accuracy, 0.1938 F1, 0.1148 average precision (AP) on São Paulo 2024.
-- Original notebook: `milestone1_janusforge.ipynb`. Original scripts and report are unchanged.
+
+The initial model was developed using five races from the 2024 Formula 1 season.
+
+- 17,719 labeled prediction windows.
+- 16 input features.
+- Feedforward neural network implemented in PyTorch.
+- Test average precision: 0.1148.
+- Test F1 score: 0.1938.
+- Test accuracy: 94.65%.
+
+The original notebook, preprocessing scripts, and report are included in the repository.
 
 ## Milestone 2
-- OpenF1 historical data for all 70 race sessions in 2023–2025 (22 + 24 + 24).
-- 275,025 labeled windows; 11,375 positives. Observations every 10 seconds, with a 60-second prediction horizon.
-- 31 common features spanning gap, position, historical gap trends, completed-lap information, tyre age/compound and weather. Historical lookup only; train-only median imputation, missingness indicators and scaling. The original detailed telemetry is available for five races only, so it is not required by the full-scale model.
-- Six early 2023 races lack explicit pit records; pit-out lap timestamps are approximate substitutes checked against per-driver stint transition counts. Wider exclusion windows are used, and a recorded-pits-only sensitivity experiment is included.
-- Fixed splits: training 42 races / 165,819 windows; validation 3 races / 9,803 windows; test 25 races / 99,403 windows. The entire 2025 season is the primary new test; São Paulo 2024 is retained for historical comparison, not a new holdout.
-- Pipeline verification: initial weighted BCE, one-batch overfit, three label shuffles, learning curves. Three comparison baselines, five neural experiments, and one sensitivity run.
-- Best neural model by validation AP: E2 (gap, position, gap trends and completed-lap features). On the 2025 test: AP 0.4466, F1 0.4788, precision 0.4276, recall 0.5441. Validation-selected gap baseline AP 0.2373. Race-cluster bootstrap 95% AP interval: [0.3760, 0.5086]. E3 and E4 have higher test AP, but were not chosen by the validation rule. São Paulo results did not improve over the original MS1 FNN.
 
-## Run Milestone 2
+Milestone 2 expands the dataset to three complete Formula 1 seasons and evaluates different feature sets, training configurations, and neural network architectures.
+
+### Dataset
+
+The data was collected using the OpenF1 API.
+
+- 70 races from 2023, 2024, and 2025.
+- 1,397 driver telemetry files.
+- 49,125,363 raw telemetry observations.
+- 274,974 labeled prediction windows.
+- 11,368 positive examples.
+- Approximately 3 GB of raw data.
+
+Predictions are made at 10-second intervals using the preceding 30 seconds of telemetry and a prediction horizon of 60 seconds.
+
+### Data Splits
+
+Races are assigned entirely to one partition to prevent race-level data leakage.
+
+| Split | Races | Windows | Positives |
+|---|---:|---:|---:|
+| Training | 42 | 165,772 | 7,429 |
+| Validation | 3 | 9,803 | 297 |
+| Testing | 25 | 99,399 | 3,642 |
+| Total | 70 | 274,974 | 11,368 |
+
+The 2025 season is used as the primary test set. São Paulo 2024 is retained for comparison with Milestone 1.
+
+### Features
+
+The models use different combinations of:
+
+- Driver position and gap to the car ahead.
+- Historical gap changes.
+- Completed-lap performance.
+- Tyre compound and tyre age.
+- Weather conditions.
+- Speed, throttle, braking, RPM, and DRS.
+- Relative speed between the two cars.
+
+The complete feature set contains 45 aggregate features. The GRU model additionally uses 30-second telemetry sequences for both drivers.
+
+### Models and Results
+
+Average precision (AP) is the primary evaluation metric because the dataset is highly imbalanced.
+
+| Model | Description | Validation AP | 2025 Test AP | 2025 Test F1 |
+|---|---|---:|---:|---:|
+| B0 | Majority baseline | 0.0303 | 0.0370 | 0.0000 |
+| B1 | Gap baseline | 0.2551 | 0.2373 | 0.3057 |
+| B2 | Logistic regression | 0.2685 | 0.3852 | 0.4222 |
+| E0 | MS1-style FNN | 0.2939 | 0.2378 | 0.3029 |
+| E1 | FNN with expanded training data | 0.3768 | 0.2732 | 0.3418 |
+| E2 | FNN with race-context features | 0.2765 | 0.4828 | 0.4735 |
+| E3 | FNN with context and telemetry | 0.3115 | 0.4647 | 0.4711 |
+| E4 | Regularized FNN | 0.3041 | 0.4462 | 0.4561 |
+| E5 | GRU with aggregate features | 0.2887 | 0.4576 | 0.4952 |
+
+E1 was selected based on validation AP. However, it underperformed logistic regression on the 2025 test set. E2 achieved the highest observed test AP, while E5 achieved the highest test F1 score.
+
+### Pipeline Verification
+
+- Four preprocessing unit tests.
+- Initial loss verification.
+- Single-batch overfitting test with 100% accuracy.
+- Label shuffling experiments using three random seeds.
+- Training and validation learning curves.
+- Race-cluster bootstrap confidence intervals.
+- Confusion matrices and error analysis.
+
+## Running the Project
+
 1. Open `milestone2_janusforge.ipynb` in Google Colab.
-2. Select Runtime → Run all. CPU works; GPU is optional.
-3. The notebook clones this repository, rebuilds the processed dataset from the committed `data/2023`, `data/2024`, `data/2025` CSVs, runs verification and training, then exports `milestone2_report_artifacts.zip`. No manual data uploads or OpenF1 API requests.
+2. Select a GPU runtime.
+3. Select **Runtime → Run all**.
 
-The repository must contain both `preprocess_ms2.py` and `finalize_ms2.py` beside the notebook. The notebook uses the packages available in standard Colab (Python, pandas >= 2.2, NumPy, scikit-learn >= 1.4, PyTorch, Matplotlib, joblib). It records package versions, seed and git revision. For fresh local preprocessing from the repository root:
+The notebook automatically retrieves the dataset from this repository, preprocesses the data, trains the models, evaluates their performance, and exports the results.
 
-```bash
-python finalize_ms2.py
-```
+No manual dataset downloads, Google Drive authentication, API keys, or external preprocessing scripts are required.
 
-This produces `data/processed_ms2/` (train/val/test CSVs, manifest, counts, feature lists and fingerprints). Generated outputs need not be committed.
+The notebook uses Python, Pandas, NumPy, PyTorch, scikit-learn, and Matplotlib.
 
-## Limitations
-Labels are provisional event-based labels; overlapping windows are not distinct overtakes. Future information is used only for retrospective eligibility/labeling, not inputs; the task is conditional offline prediction, not a live deployment. Stint starting age and compound are assumed available at lap start. Weighted scores are not calibrated probabilities. Missing detailed car telemetry prevents a fair full-scale comparison to the MS1 16-feature FNN or a car-telemetry GRU.
+## Repository Structure
 
-Results above come from a completed CPU run using the supplied raw-data archive; a fresh Colab run on the committed repository is the final submission check. Results can vary slightly across software versions or CPU/GPU backends.
+- `data/` — Complete race data and car telemetry for 2023–2025.
+- `milestone1_janusforge.ipynb` — Initial implementation.
+- `milestone2_janusforge.ipynb` — Complete Milestone 2 implementation.
+- `preprocess_all_races.py` — Milestone 1 preprocessing.
+- `finalize_dataset.py` — Milestone 1 feature engineering.
+- `MS1_PDF_Report.pdf` — Milestone 1 report.
+- `LICENSE` — Project license.
+
+
+## Data Source
+
+[OpenF1 API](https://openf1.org/)
