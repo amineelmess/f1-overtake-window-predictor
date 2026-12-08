@@ -17,7 +17,7 @@ The initial model was developed using five races from the 2024 Formula 1 season.
 - Test F1 score: 0.1938.
 - Test accuracy: 94.65%.
 
-The original notebook, preprocessing scripts, and report are included in the repository.
+The original notebook, preprocessing scripts, and report are also included in the repository.
 
 ## Milestone 2
 
@@ -98,10 +98,6 @@ E1 was selected based on validation AP. However, it underperformed logistic regr
 3. Select **Runtime → Run all**.
 
 The notebook automatically retrieves the dataset from this repository, preprocesses the data, trains the models, evaluates their performance, and exports the results.
-
-No manual dataset downloads, Google Drive authentication, API keys, or external preprocessing scripts are required.
-
-The notebook uses Python, Pandas, NumPy, PyTorch, scikit-learn, and Matplotlib.
 
 ## Repository Structure
 
